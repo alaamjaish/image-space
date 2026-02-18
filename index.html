@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحة الصور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="currentColor" />
+                    <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>مساحة الصور</span>
+            </div>
+
+            <ul class="nav-items">
+                <li class="nav-item active" data-page="generate">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    <span>تصوير</span>
+                </li>
+                <li class="nav-item" data-page="story">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        <path d="M8 7h8M8 11h8M8 15h4" />
+                    </svg>
+                    <span>قصة</span>
+                </li>
+                <li class="nav-item" data-page="library">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                    </svg>
+                    <span>المكتبة</span>
+                </li>
+                <li class="nav-item" data-page="thumbnail">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 15l4-4a2 2 0 012.8 0L14 15" />
+                        <path d="M14 13l1-1a2 2 0 012.8 0L21 15" />
+                        <path d="M8 10h.01" />
+                        <path d="M17 6l2 2-2 2" />
+                    </svg>
+                    <span>مختبر الصور المصغرة</span>
+                </li>
+                <li class="nav-item" data-page="generates">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                    <span>توليد</span>
+                </li>
+                <li class="nav-item" data-page="editing">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    <span>تعديل</span>
+                </li>
+            </ul>
+
+            <div class="nav-bottom">
+                <li class="nav-item" data-page="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <span>الإعدادات</span>
+                </li>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Visualize Page (Book Visualizer) -->
+            <section class="page active" id="page-generate">
+                <header class="page-header">
+                    <h1>تصوير</h1>
+                    <p>حوّل محتوى كتابك إلى رسومات توضيحية معبّرة</p>
+                </header>
+
+                <div class="visualizer-container">
+                    <!-- Left Panel: Input -->
+                    <div class="visualizer-input">
+                        <!-- Book Text Input -->
+                        <div class="input-group">
+                            <label for="book-text">نص الكتاب</label>
+                            <textarea id="book-text" placeholder="الصق نص الكتاب هنا... (عربي أو إنجليزي)"
+                                rows="8"></textarea>
+                        </div>
+
+                        <!-- Visualization Focus (Optional) -->
+                        <div class="input-group">
+                            <label for="viz-focus">
+                                تركيز التصوير
+                                <span class="label-hint">(اختياري)</span>
+                            </label>
+                            <input type="text" id="viz-focus"
+                                placeholder="ما المفهوم الذي تريد تصويره؟ اتركه فارغاً ليقرر الذكاء الاصطناعي...">
+                        </div>
+
+                        <!-- Reference Image (Optional) -->
+                        <div class="input-group">
+                            <label>
+                                مرجع / رسم
+                                <span class="label-hint">(اختياري)</span>
+                            </label>
+                            <div class="upload-zone compact" id="upload-zone">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                                </svg>
+                                <span>اسحب صورة أو <span class="upload-link">تصفح</span></span>
+                                <input type="file" id="image-input" accept="image/*" hidden>
+                            </div>
+                            <div class="uploaded-preview" id="uploaded-preview" hidden>
+                                <img id="preview-image" src="" alt="معاينة">
+                                <button class="remove-image" id="remove-image">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Panel: Presets -->
+                    <div class="visualizer-presets">
+                        <!-- Visual Type -->
+                        <div class="preset-group">
+                            <label class="preset-label">نوع الرسم</label>
+                            <div class="preset-options" data-preset="visualType">
+                                <button class="preset-btn" data-value="concept">مخطط مفاهيمي</button>
+                                <button class="preset-btn" data-value="flow">تدفق عملية</button>
+                                <button class="preset-btn active" data-value="metaphor">استعارة بصرية</button>
+                                <button class="preset-btn" data-value="icons">أيقونات</button>
+                                <button class="preset-btn" data-value="infographic">إنفوجرافيك</button>
+                            </div>
+                        </div>
+
+                        <!-- Detail Level -->
+                        <div class="preset-group">
+                            <label class="preset-label">مستوى التفاصيل</label>
+                            <div class="preset-options" data-preset="detailLevel">
+                                <button class="preset-btn active" data-value="high-level">عام</button>
+                                <button class="preset-btn" data-value="standard">متوسط</button>
+                                <button class="preset-btn" data-value="detailed">مفصّل</button>
+                            </div>
+                        </div>
+
+                        <!-- Text in Image -->
+                        <div class="preset-group">
+                            <label class="preset-label">نص في الصورة</label>
+                            <div class="preset-options" data-preset="textInImage">
+                                <button class="preset-btn" data-value="none">بدون نص</button>
+                                <button class="preset-btn" data-value="minimal">تسميات بسيطة</button>
+                                <button class="preset-btn active" data-value="arabic">تسميات عربية</button>
+                            </div>
+                        </div>
+
+                        <!-- Target Audience -->
+                        <div class="preset-group">
+                            <label class="preset-label">الجمهور</label>
+                            <div class="preset-options" data-preset="audience">
+                                <button class="preset-btn active" data-value="beginners">مبتدئين</button>
+                                <button class="preset-btn" data-value="general">عام</button>
+                                <button class="preset-btn" data-value="technical">تقني</button>
+                            </div>
+                        </div>
+
+                        <!-- Style -->
+                        <div class="preset-group">
+                            <label class="preset-label">
+                                الأسلوب
+                                <div class="style-mode-toggle">
+                                    <button class="mode-btn active" data-mode="single">فردي</button>
+                                    <button class="mode-btn" data-mode="compare">مقارنة</button>
+                                </div>
+                            </label>
+
+                            <!-- Single Style Mode (default) -->
+                            <div class="preset-options style-options" id="single-style-selector" data-preset="style">
+                                <button class="preset-btn active" data-value="hand-drawn">رسم يدوي</button>
+                                <button class="preset-btn" data-value="sketch">رسم بالقلم</button>
+                                <button class="preset-btn" data-value="doodle">شخبطة</button>
+                                <button class="preset-btn" data-value="notebook">دفتر</button>
+                                <button class="preset-btn" data-value="whiteboard">سبورة</button>
+                                <button class="preset-btn" data-value="pen-ink">حبر وقلم</button>
+                                <button class="preset-btn" data-value="chalk">سبورة طباشير</button>
+                                <button class="preset-btn" data-value="minimalist">بسيط</button>
+                                <button class="preset-btn" data-value="flat">مسطح</button>
+                                <button class="preset-btn" data-value="isometric">متساوي القياس</button>
+                            </div>
+
+                            <!-- Compare Styles Mode (for testing) -->
+                            <div class="style-compare-panel" id="style-compare-panel" hidden>
+                                <p class="compare-hint">اختر عدد الصور لكل أسلوب للمقارنة:</p>
+                                <div class="style-compare-grid">
+                                    <div class="style-compare-row" data-style="hand-drawn">
+                                        <span class="style-compare-name">رسم يدوي</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="sketch">
+                                        <span class="style-compare-name">رسم بالقلم</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="doodle">
+                                        <span class="style-compare-name">شخبطة</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="notebook">
+                                        <span class="style-compare-name">دفتر</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="whiteboard">
+                                        <span class="style-compare-name">سبورة</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="pen-ink">
+                                        <span class="style-compare-name">حبر وقلم</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="chalk">
+                                        <span class="style-compare-name">سبورة طباشير</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="minimalist">
+                                        <span class="style-compare-name">بسيط</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="flat">
+                                        <span class="style-compare-name">مسطح</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="style-compare-row" data-style="isometric">
+                                        <span class="style-compare-name">متساوي القياس</span>
+                                        <div class="style-counter">
+                                            <button class="counter-btn minus">−</button>
+                                            <span class="counter-value">0</span>
+                                            <button class="counter-btn plus">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="style-compare-total">
+                                    الإجمالي: <span id="compare-total-count">0</span> صورة
+                                    <span class="cost-estimate" id="compare-cost-estimate">~$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Variations (only in single mode) -->
+                        <div class="preset-group" id="variations-group">
+                            <label class="preset-label">
+                                التنويعات: <span id="variation-count">4</span>
+                                <span class="cost-estimate" id="cost-estimate">~$0.54</span>
+                            </label>
+                            <input type="range" id="variation-slider" min="1" max="10" value="4" class="slider">
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button class="btn-generate" id="btn-generate">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            <span>تصوير</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Panel: Results -->
+                    <div class="visualizer-results">
+                        <div class="results-header">
+                            <h2>النتائج</h2>
+                            <div class="results-actions" id="results-actions" hidden>
+                                <button class="btn-secondary" id="btn-save-all">حفظ الكل</button>
+                                <button class="btn-secondary" id="btn-export-all">تصدير الكل</button>
+                            </div>
+                        </div>
+
+                        <div class="results-grid" id="results-grid">
+                            <div class="empty-state">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1">
+                                    <path
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                                <p>الصق نص الكتاب واضغط تصوير</p>
+                                <span class="empty-hint">سيحوّل الذكاء الاصطناعي كتابتك إلى رسومات واضحة</span>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="loading-state" id="loading-state" hidden>
+                            <div class="spinner"></div>
+                            <p>جاري تصوير <span id="loading-count">4</span> تنويعات...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library Page -->
+            <section class="page" id="page-library">
+                <header class="page-header">
+                    <h1>المكتبة</h1>
+                    <p>صورك المحفوظة والمولّدة</p>
+                </header>
+
+                <div class="library-container">
+                    <div class="library-toolbar">
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
+                            <input type="text" id="library-search" placeholder="بحث...">
+                        </div>
+                        <div class="library-filters">
+                            <select id="library-sort">
+                                <option value="newest">الأحدث أولاً</option>
+                                <option value="oldest">الأقدم أولاً</option>
+                                <option value="favorites">المفضلة</option>
+                                <option value="originals">الأصلية فقط</option>
+                                <option value="edited">المعدّلة فقط</option>
+                            </select>
+                        </div>
+                        <button class="btn-secondary" id="btn-export-selected">تصدير المحدد</button>
+                    </div>
+
+                    <div class="library-grid" id="library-grid">
+                        <div class="empty-state">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                            </svg>
+                            <p>لا توجد صور محفوظة بعد</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Story Page -->
+            <section class="page" id="page-story">
+                <header class="page-header">
+                    <h1>تصوير القصة</h1>
+                    <p>حوّل نصاً طويلاً إلى سلسلة صور مرئية</p>
+                </header>
+
+                <div class="story-container">
+                    <!-- Left Panel: Story Input -->
+                    <div class="story-input">
+                        <div class="input-group">
+                            <label for="story-text">نص القصة</label>
+                            <textarea id="story-text"
+                                placeholder="الصق النص الطويل هنا... يمكن أن يكون شرح عملية، جدول زمني، أو أي سرد تريد تحويله إلى سلسلة صور."
+                                rows="12"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="story-focus">
+                                تركيز القصة
+                                <span class="label-hint">(اختياري)</span>
+                            </label>
+                            <input type="text" id="story-focus" placeholder="ما الموضوع أو التركيز الرئيسي لهذه القصة؟">
+                        </div>
+
+                        <div class="input-group">
+                            <label>
+                                مرجع / دليل أسلوب
+                                <span class="label-hint">(اختياري)</span>
+                            </label>
+                            <div class="upload-zone compact" id="story-upload-zone">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                                </svg>
+                                <span>اسحب صورة أو <span class="upload-link">تصفح</span></span>
+                                <input type="file" id="story-image-input" accept="image/*" hidden>
+                            </div>
+                            <div class="uploaded-preview" id="story-uploaded-preview" hidden>
+                                <img id="story-preview-image" src="" alt="معاينة">
+                                <button class="remove-image" id="story-remove-image">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Panel: Story Settings & Presets -->
+                    <div class="story-presets">
+                        <div class="preset-group story-numbers">
+                            <label class="preset-label">هيكل القصة</label>
+                            <div class="story-number-inputs">
+                                <div class="story-number-group">
+                                    <label for="story-parts">عدد الصور في القصة</label>
+                                    <div class="number-picker">
+                                        <button class="number-btn minus" data-target="story-parts">−</button>
+                                        <input type="number" id="story-parts" value="3" min="2" max="10">
+                                        <button class="number-btn plus" data-target="story-parts">+</button>
+                                    </div>
+                                    <span class="number-hint">كم صورة لتقسيم القصة</span>
+                                </div>
+                                <div class="story-number-group">
+                                    <label for="story-batches">الدفعات (نسخ)</label>
+                                    <div class="number-picker">
+                                        <button class="number-btn minus" data-target="story-batches">−</button>
+                                        <input type="number" id="story-batches" value="1" min="1" max="5">
+                                        <button class="number-btn plus" data-target="story-batches">+</button>
+                                    </div>
+                                    <span class="number-hint">كم نسخة من القصة</span>
+                                </div>
+                            </div>
+                            <div class="story-total-info">
+                                <span>الإجمالي: <strong id="story-total-images">3</strong> صورة</span>
+                                <span class="cost-estimate" id="story-cost-estimate">~$0.40</span>
+                            </div>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">نوع الرسم</label>
+                            <div class="preset-options" data-preset="storyVisualType">
+                                <button class="preset-btn" data-value="concept">مخطط مفاهيمي</button>
+                                <button class="preset-btn active" data-value="flow">تدفق عملية</button>
+                                <button class="preset-btn" data-value="metaphor">استعارة بصرية</button>
+                                <button class="preset-btn" data-value="icons">أيقونات</button>
+                                <button class="preset-btn" data-value="infographic">إنفوجرافيك</button>
+                            </div>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">مستوى التفاصيل</label>
+                            <div class="preset-options" data-preset="storyDetailLevel">
+                                <button class="preset-btn active" data-value="high-level">عام</button>
+                                <button class="preset-btn" data-value="standard">متوسط</button>
+                                <button class="preset-btn" data-value="detailed">مفصّل</button>
+                            </div>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">نص في الصورة</label>
+                            <div class="preset-options" data-preset="storyTextInImage">
+                                <button class="preset-btn" data-value="none">بدون نص</button>
+                                <button class="preset-btn" data-value="minimal">تسميات بسيطة</button>
+                                <button class="preset-btn active" data-value="arabic">تسميات عربية</button>
+                            </div>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">الجمهور</label>
+                            <div class="preset-options" data-preset="storyAudience">
+                                <button class="preset-btn active" data-value="beginners">مبتدئين</button>
+                                <button class="preset-btn" data-value="general">عام</button>
+                                <button class="preset-btn" data-value="technical">تقني</button>
+                            </div>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">الأسلوب</label>
+                            <div class="preset-options" data-preset="storyStyle">
+                                <button class="preset-btn active" data-value="hand-drawn">رسم يدوي</button>
+                                <button class="preset-btn" data-value="sketch">رسم بالقلم</button>
+                                <button class="preset-btn" data-value="doodle">شخبطة</button>
+                                <button class="preset-btn" data-value="notebook">دفتر</button>
+                                <button class="preset-btn" data-value="whiteboard">سبورة</button>
+                                <button class="preset-btn" data-value="pen-ink">حبر وقلم</button>
+                                <button class="preset-btn" data-value="chalk">سبورة طباشير</button>
+                                <button class="preset-btn" data-value="minimalist">بسيط</button>
+                                <button class="preset-btn" data-value="flat">مسطح</button>
+                                <button class="preset-btn" data-value="isometric">متساوي القياس</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-generate" id="btn-generate-story">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                            <span>توليد القصة</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Panel: Results -->
+                    <div class="story-results">
+                        <div class="results-header">
+                            <h2>نتائج القصة</h2>
+                            <div class="results-actions" id="story-results-actions" hidden>
+                                <button class="btn-secondary" id="btn-save-all-story">حفظ الكل</button>
+                                <button class="btn-secondary" id="btn-export-all-story">تصدير الكل</button>
+                            </div>
+                        </div>
+
+                        <div class="story-results-container" id="story-results-container">
+                            <div class="empty-state">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                                    <path d="M8 7h8M8 11h8M8 15h4" />
+                                </svg>
+                                <p>الصق نص القصة وحدد الإعدادات</p>
+                                <span class="empty-hint">سيقسّم الذكاء الاصطناعي النص إلى أجزاء ويولّد سلسلة
+                                    بصرية</span>
+                            </div>
+                        </div>
+
+                        <div class="loading-state" id="story-loading-state" hidden>
+                            <div class="spinner"></div>
+                            <p id="story-loading-text">جاري تحليل هيكل القصة...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="story-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Thumbnail Lab Page -->
+            <section class="page" id="page-thumbnail">
+                <header class="page-header">
+                    <h1>مختبر الصور المصغرة</h1>
+                    <p>استكشف وقارن وثبّت أسلوب صورك المصغرة</p>
+                </header>
+
+                <div class="thumblab-container">
+                    <!-- Left Panel: Uploads -->
+                    <div class="thumblab-upload">
+                        <div class="input-group">
+                            <label>الصورة المصغرة الأولية</label>
+                            <div class="upload-zone" id="thumblab-upload-zone">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <path d="M3 15l4-4a2 2 0 012.8 0L14 15" />
+                                    <path d="M14 13l1-1a2 2 0 012.8 0L21 15" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                </svg>
+                                <span>اسحب المسودة أو <span class="upload-link">تصفح</span></span>
+                                <input type="file" id="thumblab-image-input" accept="image/*" hidden>
+                            </div>
+                            <div class="uploaded-preview" id="thumblab-uploaded-preview" hidden>
+                                <img id="thumblab-preview-image" src="" alt="معاينة">
+                                <button class="remove-image" id="thumblab-remove-image">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>
+                                صور الوجه
+                                <span class="label-hint">(اختياري، حتى 3)</span>
+                            </label>
+                            <div class="face-photos-grid">
+                                <div class="face-slot" id="thumblab-face-slot-0">
+                                    <div class="upload-zone compact face-upload" id="thumblab-face-upload-0">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="8" r="4" />
+                                            <path d="M20 21a8 8 0 0 0-16 0" />
+                                        </svg>
+                                        <span>وجه 1</span>
+                                        <input type="file" class="face-input" data-slot="0" accept="image/*" hidden>
+                                    </div>
+                                    <div class="uploaded-preview face-preview" hidden>
+                                        <img src="" alt="وجه 1">
+                                        <button class="remove-image face-remove" data-slot="0">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M18 6L6 18M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="face-slot" id="thumblab-face-slot-1">
+                                    <div class="upload-zone compact face-upload" id="thumblab-face-upload-1">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="8" r="4" />
+                                            <path d="M20 21a8 8 0 0 0-16 0" />
+                                        </svg>
+                                        <span>وجه 2</span>
+                                        <input type="file" class="face-input" data-slot="1" accept="image/*" hidden>
+                                    </div>
+                                    <div class="uploaded-preview face-preview" hidden>
+                                        <img src="" alt="وجه 2">
+                                        <button class="remove-image face-remove" data-slot="1">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M18 6L6 18M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="face-slot" id="thumblab-face-slot-2">
+                                    <div class="upload-zone compact face-upload" id="thumblab-face-upload-2">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="8" r="4" />
+                                            <path d="M20 21a8 8 0 0 0-16 0" />
+                                        </svg>
+                                        <span>وجه 3</span>
+                                        <input type="file" class="face-input" data-slot="2" accept="image/*" hidden>
+                                    </div>
+                                    <div class="uploaded-preview face-preview" hidden>
+                                        <img src="" alt="وجه 3">
+                                        <button class="remove-image face-remove" data-slot="2">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path d="M18 6L6 18M6 6l12 12" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>
+                                مرجع الأسلوب
+                                <span class="label-hint">(اختياري)</span>
+                            </label>
+                            <div class="upload-zone compact" id="thumblab-ref-upload-zone">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                                </svg>
+                                <span>اسحب المرجع أو <span class="upload-link">تصفح</span></span>
+                                <input type="file" id="thumblab-ref-input" accept="image/*" hidden>
+                            </div>
+                            <div class="uploaded-preview" id="thumblab-ref-preview" hidden>
+                                <img id="thumblab-ref-image" src="" alt="مرجع">
+                                <button class="remove-image" id="thumblab-ref-remove">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="thumblab-editing-notes">
+                                ملاحظات التعديل
+                                <span class="label-hint">(اختياري)</span>
+                            </label>
+                            <textarea id="thumblab-editing-notes"
+                                placeholder="ما الذي يجب التركيز عليه؟ ما الذي يجب تجنبه؟" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Middle Panel: Batch Configs -->
+                    <div class="thumblab-presets">
+                        <div id="thumblab-batch-configs" class="thumblab-batch-configs">
+                        </div>
+
+                        <button class="btn-add-batch" id="btn-add-batch">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            دفعة جديدة
+                        </button>
+
+                        <button class="btn-secondary btn-full-width" id="btn-save-style-guide" hidden>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                <polyline points="17 21 17 13 7 13 7 21" />
+                                <polyline points="7 3 7 8 15 8" />
+                            </svg>
+                            حفظ كدليل أسلوب
+                        </button>
+                    </div>
+
+                    <!-- Right Panel: Results -->
+                    <div class="thumblab-results">
+                        <div class="results-header">
+                            <h2>النتائج</h2>
+                            <div class="results-actions" id="thumblab-results-actions" hidden>
+                                <button class="btn-secondary" id="btn-save-all-thumblab">حفظ الكل</button>
+                                <button class="btn-secondary" id="btn-export-all-thumblab">تصدير الكل</button>
+                            </div>
+                        </div>
+
+                        <div id="thumblab-batches-container" class="thumblab-batches-container">
+                            <div class="empty-state" id="thumblab-empty-state">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <path d="M3 15l4-4a2 2 0 012.8 0L14 15" />
+                                    <path d="M14 13l1-1a2 2 0 012.8 0L21 15" />
+                                </svg>
+                                <p>ارفع صورة مصغرة أولية للبدء</p>
+                                <span class="empty-hint">حدد إعدادات الأسلوب وولّد تنويعات بالذكاء الاصطناعي</span>
+                            </div>
+                        </div>
+
+                        <div class="loading-state" id="thumblab-loading-state" hidden>
+                            <div class="spinner"></div>
+                            <p>جاري توليد <span id="thumblab-loading-count">0</span> من <span
+                                    id="thumblab-loading-total">4</span>...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="thumblab-progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="thumblab-style-guides">
+                            <h3>أدلة الأسلوب المحفوظة</h3>
+                            <div class="thumblab-style-guides-list" id="thumblab-style-guides-list">
+                                <p class="empty-hint">لا توجد أدلة أسلوب محفوظة بعد</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generates Page (Simple Prompt Generator) -->
+            <section class="page" id="page-generates">
+                <header class="page-header">
+                    <h1>توليد</h1>
+                    <p>توليد صور بسيط باستخدام الوصف</p>
+                </header>
+
+                <div class="generates-container">
+                    <div class="generates-input">
+                        <div class="input-group">
+                            <label for="generates-prompt">الوصف</label>
+                            <textarea id="generates-prompt" placeholder="صف الصورة التي تريد توليدها..."
+                                rows="6"></textarea>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">
+                                التنويعات: <span id="generates-variation-count">4</span>
+                                <span class="cost-estimate" id="generates-cost-estimate">~$0.54</span>
+                            </label>
+                            <input type="range" id="generates-variation-slider" min="1" max="10" value="4"
+                                class="slider">
+                        </div>
+
+                        <button class="btn-generate" id="btn-generates">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                            <span>توليد</span>
+                        </button>
+                    </div>
+
+                    <div class="generates-results">
+                        <div class="results-header">
+                            <h2>النتائج</h2>
+                            <div class="results-actions" id="generates-results-actions" hidden>
+                                <button class="btn-secondary" id="btn-save-all-generates">حفظ الكل</button>
+                                <button class="btn-secondary" id="btn-export-all-generates">تصدير الكل</button>
+                            </div>
+                        </div>
+
+                        <div class="results-grid" id="generates-results-grid">
+                            <div class="empty-state">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                    <path d="M2 17l10 5 10-5" />
+                                    <path d="M2 12l10 5 10-5" />
+                                </svg>
+                                <p>أدخل وصفاً واضغط توليد</p>
+                                <span class="empty-hint">بسيط ومباشر - فقط الوصف، لا شيء آخر</span>
+                            </div>
+                        </div>
+
+                        <div class="loading-state" id="generates-loading-state" hidden>
+                            <div class="spinner"></div>
+                            <p>جاري توليد <span id="generates-loading-count">4</span> صور...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="generates-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Editing Page (Image Edit with Prompt) -->
+            <section class="page" id="page-editing">
+                <header class="page-header">
+                    <h1>تعديل</h1>
+                    <p>ارفع صورة وصف التغييرات المطلوبة</p>
+                </header>
+
+                <div class="editing-container">
+                    <div class="editing-input">
+                        <div class="input-group">
+                            <label>الصورة للتعديل</label>
+                            <div class="upload-zone" id="editing-upload-zone">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <path d="M3 15l4-4a2 2 0 012.8 0L14 15" />
+                                    <path d="M14 13l1-1a2 2 0 012.8 0L21 15" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                </svg>
+                                <span>اسحب صورتك أو <span class="upload-link">تصفح</span></span>
+                                <input type="file" id="editing-image-input" accept="image/*" hidden>
+                            </div>
+                            <div class="uploaded-preview" id="editing-uploaded-preview" hidden>
+                                <img id="editing-preview-image" src="" alt="معاينة">
+                                <button class="remove-image" id="editing-remove-image">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="editing-prompt">تعليمات التعديل</label>
+                            <textarea id="editing-prompt"
+                                placeholder="صف ما تريد تغييره... مثال: 'اجعل الخلفية زرقاء'، 'أضف قبعة للشخص'، 'أزل النص'"
+                                rows="5"></textarea>
+                        </div>
+
+                        <div class="input-group reference-image-group">
+                            <label>صورة مرجعية <span class="optional-tag">اختياري</span></label>
+                            <div class="upload-zone reference-upload-zone" id="editing-ref-upload-zone">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                                </svg>
+                                <span>أضف صورة مرجعية أو <span class="upload-link">تصفح</span></span>
+                                <input type="file" id="editing-ref-image-input" accept="image/*" hidden>
+                            </div>
+                            <div class="uploaded-preview reference-preview" id="editing-ref-preview" hidden>
+                                <img id="editing-ref-preview-image" src="" alt="مرجع">
+                                <button class="remove-image" id="editing-ref-remove">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="preset-group">
+                            <label class="preset-label">
+                                التنويعات: <span id="editing-variation-count">3</span>
+                                <span class="cost-estimate" id="editing-cost-estimate">~$0.40</span>
+                            </label>
+                            <input type="range" id="editing-variation-slider" min="1" max="10" value="3" class="slider">
+                        </div>
+
+                        <button class="btn-generate" id="btn-editing-generate" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                            </svg>
+                            <span>تعديل الصورة</span>
+                        </button>
+                    </div>
+
+                    <div class="editing-results">
+                        <div class="results-header">
+                            <h2>التنويعات المعدّلة</h2>
+                            <div class="results-actions" id="editing-results-actions" hidden>
+                                <button class="btn-secondary" id="btn-save-all-editing">حفظ الكل</button>
+                                <button class="btn-secondary" id="btn-export-all-editing">تصدير الكل</button>
+                            </div>
+                        </div>
+
+                        <div class="results-grid" id="editing-results-grid">
+                            <div class="empty-state">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
+                                <p>ارفع صورة وصف التعديلات المطلوبة</p>
+                                <span class="empty-hint">سيولّد الذكاء الاصطناعي تنويعات معدّلة بناءً على
+                                    تعليماتك</span>
+                            </div>
+                        </div>
+
+                        <div class="loading-state" id="editing-loading-state" hidden>
+                            <div class="spinner"></div>
+                            <p>جاري تعديل التنويع <span id="editing-loading-count">1</span> من <span
+                                    id="editing-loading-total">3</span>...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="editing-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section class="page" id="page-settings">
+                <header class="page-header">
+                    <h1>الإعدادات</h1>
+                    <p>إعداد مساحة العمل</p>
+                </header>
+
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3>إعداد API</h3>
+                        <div class="setting-item">
+                            <label for="api-key">مفتاح Gemini API</label>
+                            <div class="api-key-input">
+                                <input type="password" id="api-key" placeholder="أدخل مفتاح API">
+                                <button class="btn-icon" id="toggle-api-key">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <small>مفتاح API يُخزّن محلياً ولا يُرسل إلا لخوادم Google</small>
+                        </div>
+
+                        <div class="api-instructions">
+                            <h4>كيف تبدأ؟ — الخطوات الكاملة</h4>
+                            <ol>
+                                <li>اذهب إلى <a href="https://aistudio.google.com/apikey" target="_blank"
+                                        rel="noopener">aistudio.google.com/apikey</a> وسجّل دخول بحساب Google</li>
+                                <li>اضغط على <strong>"Create API Key"</strong> لإنشاء مفتاح جديد</li>
+                                <li>انسخ المفتاح والصقه في الحقل أعلاه</li>
+                                <li><strong>فعّل الفوترة (Billing):</strong> اذهب إلى <a
+                                        href="https://console.cloud.google.com/billing" target="_blank"
+                                        rel="noopener">Google Cloud Console</a> واربط بطاقة ائتمان بمشروعك — هذا مطلوب
+                                    لتوليد الصور</li>
+                            </ol>
+
+                            <div class="api-free-credit-box">
+                                <strong>💡 احصل على 300$ رصيد مجاني!</strong>
+                                <p>Google Cloud يقدم <a href="https://cloud.google.com/free" target="_blank"
+                                        rel="noopener">300$ رصيد تجريبي مجاني</a> لمدة 90 يوم — يكفي لتوليد آلاف الصور
+                                    بدون ما تدفع شيء من جيبك</p>
+                            </div>
+
+                            <div class="api-cost-box">
+                                <strong>💰 كم التكلفة؟</strong>
+                                <p>كل صورة تكلف تقريباً <strong>$0.13</strong> (13 سنت أمريكي) — يعني 10 صور ≈ $1.30. مع
+                                    الرصيد المجاني 300$ تقدر تولّد أكثر من <strong>2,300 صورة مجاناً</strong>!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>الافتراضيات</h3>
+                        <div class="setting-item">
+                            <label for="default-variations">التنويعات الافتراضية</label>
+                            <select id="default-variations">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="4" selected>4</option>
+                                <option value="6">6</option>
+                                <option value="8">8</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="default-resolution">الدقة الافتراضية</label>
+                            <select id="default-resolution">
+                                <option value="1024">1K (1024px)</option>
+                                <option value="2048" selected>2K (2048px)</option>
+                                <option value="4096">4K (4096px)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>المظهر</h3>
+                        <div class="setting-item">
+                            <label for="theme-select">السمة</label>
+                            <select id="theme-select">
+                                <option value="dark" selected>داكن</option>
+                                <option value="light">فاتح</option>
+                                <option value="system">حسب النظام</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>البيانات</h3>
+                        <div class="setting-item">
+                            <label>المساحة المستخدمة</label>
+                            <div class="storage-info">
+                                <div class="storage-bar">
+                                    <div class="storage-fill" id="storage-fill" style="width: 0%"></div>
+                                </div>
+                                <span id="storage-used">0 MB</span>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn-danger" id="btn-clear-data">مسح جميع البيانات</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div class="modal image-preview-modal" id="image-preview-modal" hidden>
+        <div class="image-preview-backdrop"></div>
+        <div class="image-preview-content">
+            <!-- Navigation Arrows -->
+            <button class="image-preview-nav prev" id="preview-prev" title="السابق (←)">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6" />
+                </svg>
+            </button>
+            <button class="image-preview-nav next" id="preview-next" title="التالي (→)">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+            </button>
+
+            <!-- Image Counter -->
+            <div class="image-preview-counter" id="preview-counter">1 / 4</div>
+
+            <img id="preview-modal-image" src="" alt="معاينة">
+            <div class="image-preview-actions">
+                <button class="btn-secondary" id="preview-save" title="حفظ في المكتبة">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                        <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                    حفظ
+                </button>
+                <button class="btn-secondary" id="preview-download" title="تحميل">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                    تحميل
+                </button>
+            </div>
+            <button class="image-preview-close" id="preview-close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="export-modal" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تصدير الصور</h2>
+                <button class="modal-close" id="modal-close"
+                    onclick="document.getElementById('export-modal').hidden=true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-option">
+                        <label>الدقة</label>
+                        <select id="export-resolution">
+                            <option value="1024">1K (1024px)</option>
+                            <option value="2048" selected>2K (2048px)</option>
+                            <option value="4096">4K (4096px)</option>
+                        </select>
+                    </div>
+                    <div class="export-option">
+                        <label>الصيغة</label>
+                        <select id="export-format">
+                            <option value="png" selected>PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="export-preview" id="export-preview">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btn-cancel-export"
+                    onclick="document.getElementById('export-modal').hidden=true">إلغاء</button>
+                <button class="btn-primary" id="btn-confirm-export">تصدير</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Debug: ensure modal is hidden on load
+        document.getElementById('export-modal').hidden = true;
+        console.log('Scripts loaded. If you see errors above, that is the problem.');
+    </script>
+</body>
+
+</html>

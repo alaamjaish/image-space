@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ai.google.dev)",
+      "Bash(find:*)",
+      "Bash(wc -l \"C:\\\\Users\\\\Alaa M. Jaish\\\\Desktop\\\\Programming\\\\Agentic_JOURNEY\\\\personal-software\\\\images_space\\\\js\"*)",
+      "Bash(dir:*)"
+    ]
+  }
+}
